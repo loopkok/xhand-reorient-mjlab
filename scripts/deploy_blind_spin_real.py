@@ -24,10 +24,10 @@ Examples:
   # Local Mac offline Sim2Sim parity check (uses exact deploy controller, zero PyTorch!):
   /opt/anaconda3/bin/python3 scripts/deploy_blind_spin_real.py --sim-verify
 
-  # Robot host (192.168.50.5) Step 1 — Empty-hand safety rehearsal (10 s):
+  # Robot host (xhand-robot) Step 1 — Empty-hand safety rehearsal (10 s):
   python3 scripts/deploy_blind_spin_real.py --air-test --duration 10
 
-  # Robot host (192.168.50.5) Step 2 — Physical cube spin (20 s):
+  # Robot host (xhand-robot) Step 2 — Physical cube spin (20 s):
   python3 scripts/deploy_blind_spin_real.py --execute --duration 20
 """
 from __future__ import annotations

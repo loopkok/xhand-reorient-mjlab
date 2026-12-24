@@ -3,7 +3,7 @@
 本仓库用于 RobotEra **XHAND 1 右手（12-DOF）** 在 `mjlab`（MuJoCo Warp）上的掌内转方块（In-Hand Cube Reorientation）RL 训练与 Sim2Real 实机部署。
 
 > **唯一长期总控档案（Living Master Document）**：
-> `/Users/a1234/Desktop/MORLA/docs/XHAND_RIGHT_REORIENT_RL_MASTER.md`
+> [`docs/XHAND_RIGHT_REORIENT_RL_MASTER.md`](./docs/XHAND_RIGHT_REORIENT_RL_MASTER.md)
 > 所有里程碑门禁、ADR 决策、实验数据与踩坑库均以该文档为准；每完成一个已验证里程碑、消融或真机实验后须同步更新。
 
 ---
@@ -72,7 +72,7 @@ CUDA_VISIBLE_DEVICES=2 /home/loopkok/xhand-reorient-mjlab/.venv/bin/python \
 ```
 
 ### 1.3 实体真机控制机（XHand 1 右手 RS485）
-- **SSH**：`ssh loopkok@192.168.50.5`（独立部署目录 `~/xhand_deploy`，遥测日志目录 `~/xhand_deploy_runs`）
+- **SSH**：`ssh xhand-robot`（局域网真机控制机，IP/用户名配置在本地 `~/.ssh/config`；独立部署目录 `~/xhand_deploy`，遥测日志目录 `~/xhand_deploy_runs`）
 - **Python 绝对路径**：`/usr/bin/python3`（Python 3.10.12，`numpy 1.26.4`、`xhand_controller 1.1.7`；未装 `onnxruntime`，`BlindSpinController` 自动无损切用 `<1e-6` 等价纯 NumPy 权重，单步 `p50=0.11 ms`）
 - **硬件信息**：`/dev/ttyUSB0 @ 3,000,000 baud`，`FTDI latency_timer = 1 ms`，`SN 012R320220260204030`，SDK `1.4.2`，掌心固件 `1.4.3`
 - **锁定实机伺服档位（M2 标定）**：`mode=3, kp=130, ki=0, kd=120, tor_max=500`
@@ -98,7 +98,9 @@ xhand-reorient-mjlab/
 ├── AGENTS.md                        # 本文件：长期规则与硬性约束
 ├── HANDOFF.md                       # 动态交接状态：当前参数、进度、踩坑红线与下一步
 ├── CHANGELOG.md                     # 语义化版本变更日志
-├── docs/DEVLOG.md                   # 完整架构决策（ADR）、实验台账与踩坑库（PIT-001..014）
+├── docs/
+│   ├── XHAND_RIGHT_REORIENT_RL_MASTER.md  # 完整总控技术路线、实验台账与踩坑库（V2.3，唯一真理源）
+│   └── DEVLOG.md                          # 精简速览版决策/实验/排错日志
 ├── pyproject.toml                   # 包配置与 [project.entry-points."mjlab.tasks"] 自动发现
 ├── assets/
 │   ├── robots/xhand_right/
@@ -141,7 +143,7 @@ xhand-reorient-mjlab/
 - `assets/robots/xhand_right/model.xml`：自动生成产物；如需修改，改构建脚本/常量后重新生成并跑全套体检。
 - `data/sysid/kp130_kd120_ma500/` 与 `data/eval/exp001/`：已验收的 SysID、Sim2Sim、导出模型与真机首测证据，只读归档（新实验请新建目录或追加新文件）。
 - `scripts/mini_ppo_practice.py`：**用户本人手写 RL 练习**，内含 4 个 `TODO` 块——**严禁代填 `TODO`**（仅在用户要求时答疑或 Review）。
-- 外部仓库 `/Users/a1234/Desktop/MORLA/`：**严禁修改 MORLA 源码或 YAML 配置**（总控文档 `MORLA/docs/XHAND_RIGHT_REORIENT_RL_MASTER.md` 除外）。
+- 外部仓库 `/Users/a1234/Desktop/MORLA/`：**严禁修改外部 MORLA 仓库的任何源码、配置或文档**（本项目总控文档已迁入本仓库 `docs/XHAND_RIGHT_REORIENT_RL_MASTER.md`）。
 
 ### 3.2 修改、验证与安全纪律
 1. **先确认计划再改代码**：涉及 MDP 设计、奖励/DR、资产或真机部署脚本的非平凡修改，先与用户确认改动方案与验证标准再动手。
@@ -151,7 +153,7 @@ xhand-reorient-mjlab/
    - 改部署策略/导出 → 必过 500 步 Parity（`<1e-5`）+ `deploy_blind_spin_real.py --sim-verify` + 真机先 `--dry-run` → `--air-test` → 再 `--execute`（且**未经用户现场确认安全，禁止远程让物理真机动起来**）。
 3. **真机硬件安全红线（仿真通过 ≠ 实机验收通过）**：实机脚本必须包含串口独占检查（`fuser`）、右手型号校验、平滑 C2 归位/停泊（`<= 0.45 rad/s`）、非阻塞 50 Hz 心跳保活（严禁阻塞 `input()` 断心跳）、异常与 `Ctrl-C` 时的 `finally:` 平滑停泊 + 强切 `PASSIVE_MODE = 0`（停泊断力后再写盘）。
 4. **安全与机密**：**严禁**在任何代码、Markdown 文档或日志中写入明文 SSH 密码、Token 或凭证。
-5. **留痕更新**：重要实验、消融、Sim2Sim 与真机结果须同步追加至 `../MORLA/docs/XHAND_RIGHT_REORIENT_RL_MASTER.md` 与根目录 `HANDOFF.md`。
+5. **留痕更新**：重要实验、消融、Sim2Sim 与真机结果须同步追加至 `docs/XHAND_RIGHT_REORIENT_RL_MASTER.md`、`docs/DEVLOG.md` 与根目录 `HANDOFF.md`。
 
 ---
 

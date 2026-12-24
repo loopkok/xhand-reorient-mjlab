@@ -1,7 +1,7 @@
 # HANDOFF.md — 当前动态交接状态
 
 > **最后更新**：2026-12-24
-> **适用对象**：接手本项目的下一个 Agent（如 T3 Code / Codex）或开发者。本文件已彻底剔除早期废弃尝试（`EXP-001 v1/v2`、`100Hz Euler`、旧掌根初态等），**仅保留当前最终生效的配置、实测结果、文件清单、踩坑红线与待办动作**。长期规则与环境路径见 [`AGENTS.md`](./AGENTS.md)，完整历史数据见 `../MORLA/docs/XHAND_RIGHT_REORIENT_RL_MASTER.md`（V2.3）。
+> **适用对象**：接手本项目的下一个 Agent（如 T3 Code / Codex）或开发者。本文件已彻底剔除早期废弃尝试（`EXP-001 v1/v2`、`100Hz Euler`、旧掌根初态等），**仅保留当前最终生效的配置、实测结果、文件清单、踩坑红线与待办动作**。长期规则与环境路径见 [`AGENTS.md`](./AGENTS.md)，完整总控技术路线与历史数据见 [`docs/XHAND_RIGHT_REORIENT_RL_MASTER.md`](./docs/XHAND_RIGHT_REORIENT_RL_MASTER.md)（V2.3）。
 
 ---
 
@@ -62,7 +62,7 @@
 
 ### 2.3 当前已验收基线与首次真机实测结果（`EXP-001 v3` & `DEPLOY-001`）
 - **远端 Checkpoint**：`haining14:~/xhand-reorient-mjlab/logs/rsl_rl/xhand_blind_spin/2026-12-23_19-36-51_EXP001_BlindSpinZ_v3/model_999.pt`
-- **已导出部署模型包**：`data/eval/exp001/{blind_spin_v3.onnx, blind_spin_v3_weights.npz, blind_spin_v3_meta.json}`（已同步至 `192.168.50.5:~/xhand_deploy/data/eval/exp001/`）
+- **已导出部署模型包**：`data/eval/exp001/{blind_spin_v3.onnx, blind_spin_v3_weights.npz, blind_spin_v3_meta.json}`（已同步至 `xhand-robot:~/xhand_deploy/data/eval/exp001/`）
 
 | 验证层级 | 关键实测指标 | 状态 |
 | :--- | :--- | :-: |
@@ -78,7 +78,7 @@
 
 > **三端同步状态（2026-12-24）**：
 > - 本机 Mac ↔ `haining14:~/xhand-reorient-mjlab/`：所有 `src/`、`assets/robots/`、`scripts/`、`AGENTS.md`、`HANDOFF.md` 已全量同步一致；
-> - 本机 Mac ↔ `192.168.50.5:~/xhand_deploy/`：精简部署包（`xhand_right_constants.py` + `deploy/blind_spin_policy.py` + `scripts/deploy_blind_spin_real.py` + `data/eval/exp001/blind_spin_v3.*`）已同步并跑通 6 轮实测；
+> - 本机 Mac ↔ `xhand-robot:~/xhand_deploy/`：精简部署包（`xhand_right_constants.py` + `deploy/blind_spin_policy.py` + `scripts/deploy_blind_spin_real.py` + `data/eval/exp001/blind_spin_v3.*`）已同步并跑通 6 轮实测；
 > - 本机独有归档：`assets/objects/cube/{xhand_cube_58mm_r3.stl, tags/*}`、`data/eval/exp001/real_runs/*`（含 1+5 轮真机遥测、`real_vs_sim_analysis.png`、`thumb_snag_hardware.jpg`）。
 
 ### 3.1 仓库核心配置与资产
@@ -115,7 +115,7 @@
 | `scripts/mini_ppo_practice.py` | **用户本人手写 PPO 练习骨架**（4 个 TODO；**严禁 Agent 代填**） |
 | `data/sysid/{kp80_kd0_ma400,kp150_kd20_ma500,kp130_kd120_ma500}/` | M2 三档真机原始遥测与拟合归档（锁定 `kp130_kd120_ma500`） |
 | `data/eval/exp001/` | `EXP-001 v3` 验收数据、Sim2Sim MP4/网格、已导出 `blind_spin_v3.{onnx,npz,json}` 及 `real_runs/`（1+5 轮真机遥测、`real_vs_sim_analysis.png`、`thumb_snag_hardware.jpg`） |
-| `../MORLA/docs/XHAND_RIGHT_REORIENT_RL_MASTER.md` | 外部总控档案（**V2.3**，全路线、完整参数表、实验/实机记录与 `PIT-001..014`） |
+| `docs/XHAND_RIGHT_REORIENT_RL_MASTER.md` | **完整总控技术路线与实验档案**（**V2.3**，脱敏迁入本仓库，含全路线 M0–M9、完整参数表、`ADR-001..012`、`PIT-001..014`） |
 
 ---
 
@@ -171,7 +171,7 @@
 
 1. **选项 A（推荐：按 `PIT-013` 修法复测真机 `DEPLOY-002`，验证彻底消除拇指卡角弹腕）**：
    - 将三阶魔方换为 P1S 打好的 `58 mm R3.0` 光滑一体 PLA 方块（`assets/objects/cube/xhand_cube_58mm_r3.stl`），用窄柔性特氟龙/硅胶贴片顺滑过渡拇指下红框铰链凹槽与触觉垫下沿（不遮挡指腹主工作面），支架向指尖微前倾 `5°–8°`；
-   - 在 `192.168.50.5` 上复测：
+   - 在真机控制机 `xhand-robot` 上复测：
      ```bash
      cd ~/xhand_deploy && python3 scripts/deploy_blind_spin_real.py --execute --duration 20
      ```

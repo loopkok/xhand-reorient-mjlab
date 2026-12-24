@@ -4,7 +4,7 @@ RobotEra **XHAND 1 右手（12-DOF + 5×3 指尖触觉）** 在 [`mjlab`](https:
 
 - **设计参考**：[`wuji-technology/wuji-mjlab`](https://github.com/wuji-technology/wuji-mjlab) + [`ruoyiqiao/mjlab_hand`](https://github.com/ruoyiqiao/mjlab_hand)
 - **当前版本**：**`v0.4.0`**（Phase 1 M0–M2 全验收通过；M3 `EXP-001 v3` 盲转基线通过 `1.19e-6` ONNX Parity、独立 CPU 500 Hz Sim2Sim **`6.26–6.30 圈/20 s`**，并完成首次真机 1+5 轮 50 Hz 零超时闭环与实机物理归因）
-- **核心文档**：[CHANGELOG.md](CHANGELOG.md) · [研发与实验日志 docs/DEVLOG.md](docs/DEVLOG.md) · [开发规范 AGENTS.md](AGENTS.md) · [动态交接 HANDOFF.md](HANDOFF.md)
+- **核心文档**：[完整总控技术路线 docs/XHAND_RIGHT_REORIENT_RL_MASTER.md](docs/XHAND_RIGHT_REORIENT_RL_MASTER.md) · [CHANGELOG.md](CHANGELOG.md) · [精简实验日志 docs/DEVLOG.md](docs/DEVLOG.md) · [开发规范 AGENTS.md](AGENTS.md) · [动态交接 HANDOFF.md](HANDOFF.md)
 
 ---
 
@@ -58,7 +58,8 @@ xhand-reorient-mjlab/
 ├── HANDOFF.md                             # 当前动态交接状态与下一步待办
 ├── pyproject.toml                         # 包配置与 mjlab.tasks 自动注册入口
 ├── docs/
-│   └── DEVLOG.md                          # 完整架构决策（ADR-001..012）、实验台账与踩坑库（PIT-001..014）
+│   ├── XHAND_RIGHT_REORIENT_RL_MASTER.md  # 完整总控技术路线、MDP 数学设计、M0-M9 验收门禁与完整实测档案（V2.3）
+│   └── DEVLOG.md                          # 精简速览版架构决策（ADR-001..012）与排错库（PIT-001..014）
 ├── assets/
 │   ├── robots/xhand_right/
 │   │   ├── model.xml                      # XHand 1 右手 RL MJCF（由脚本生成，含 M2 辨识动力学）

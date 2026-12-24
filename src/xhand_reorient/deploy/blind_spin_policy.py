@@ -1,7 +1,7 @@
 """Lightweight 50 Hz deployment policy & state machine for XHandRight-BlindSpinZ-50Hz.
 
 Zero PyTorch / mjlab / ROS 2 dependency: runs identically on macOS, GPU host, and
-physical robot host (192.168.50.5) using either:
+physical robot host (xhand-robot) using either:
   - ``onnxruntime`` on ``blind_spin_v3.onnx`` (preferred when installed), or
   - Exact float32 pure-NumPy GRU + MLP + ObsNorm on ``blind_spin_v3_weights.npz``
     (verified < 1e-5 max abs diff vs both PyTorch and ONNX Runtime over 500 recurrent steps).

@@ -26,7 +26,7 @@
 - **3D 可打印方块与 1:1 视觉贴纸套件**：
   - 新增 [scripts/generate_cube_stl.py](scripts/generate_cube_stl.py) 生成精确 Minkowski 和封闭流形 STL [assets/objects/cube/xhand_cube_58mm_r3.stl](assets/objects/cube/xhand_cube_58mm_r3.stl)（`58.0 mm`, `R 3.0 mm`, `Euler=2`, 平面区 `52×52 mm`）；
   - 新增 [scripts/generate_tag_stickers.py](scripts/generate_tag_stickers.py) 生成 1:1 矢量 A4 PDF [xhand_reorient_tags_A4_1to1.pdf](assets/objects/cube/tags/xhand_reorient_tags_A4_1to1.pdf)、600 DPI PNG 与 [cube_tags.json](assets/objects/cube/tags/cube_tags.json)，通过 OpenCV 24/24 检码（`0.001 mm` 误差）与虚拟多面 `solvePnP` 零误差自检。
-- **工程交接与研发文档**：新增 `AGENTS.md`、`HANDOFF.md`、`CHANGELOG.md`、`docs/DEVLOG.md` 与 `.gitignore`。
+- **工程交接与研发文档**：迁入完整脱敏总控技术路线 [docs/XHAND_RIGHT_REORIENT_RL_MASTER.md](docs/XHAND_RIGHT_REORIENT_RL_MASTER.md)（V2.3），新增 `AGENTS.md`、`HANDOFF.md`、`CHANGELOG.md`、`docs/DEVLOG.md` 与 `.gitignore`。
 
 ### Fixed
 - **消除 Linux BLAS 推理尾延迟尖峰**：在 `deploy_blind_spin_real.py` 导入 NumPy 前锁定单线程 `OMP/OPENBLAS/MKL`，真机推理最大耗时由 `14.05 ms` 降至 `0.315 ms`（`p95 = 0.139 ms`），5 轮实测 5000/5000 拍严格 `0` 超时（`dt_max = 20.62–20.78 ms`）。
