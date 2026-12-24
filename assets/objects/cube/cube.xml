@@ -1,0 +1,36 @@
+<mujoco model="reorient_cube">
+  <compiler angle="radian" autolimits="true"/>
+
+  <default>
+    <default class="reorient_cube">
+      <default class="visual">
+        <geom group="2" contype="0" conaffinity="0" density="0" mass="0"/>
+      </default>
+      <default class="collision">
+        <geom group="3" contype="1" conaffinity="1" condim="4"
+              friction="0.5 0.01 0.001" solref="0.02 1.5"
+              solimp="0.90 0.95 0.001"/>
+      </default>
+    </default>
+  </default>
+
+  <worldbody>
+    <!-- Reusable pure asset: zero root transform, no freejoint (attach adds freejoint). -->
+    <body name="reorient_cube" childclass="reorient_cube">
+      <!-- Default 56 mm cube (half = 0.028 m), 60 g hollow 3D-printed PLA/PETG -->
+      <geom name="cube_visual" class="visual" type="box" size="0.028 0.028 0.028"
+            rgba="0.92 0.92 0.90 1.0"/>
+      <!-- Colored face markers (+X red, -X darkred, +Y green, -Y darkgreen, +Z blue, -Z yellow) -->
+      <geom name="face_px" class="visual" type="box" pos="0.0282 0 0" size="0.0004 0.018 0.018" rgba="0.88 0.22 0.22 1"/>
+      <geom name="face_nx" class="visual" type="box" pos="-0.0282 0 0" size="0.0004 0.018 0.018" rgba="0.45 0.12 0.12 1"/>
+      <geom name="face_py" class="visual" type="box" pos="0 0.0282 0" size="0.018 0.0004 0.018" rgba="0.20 0.72 0.30 1"/>
+      <geom name="face_ny" class="visual" type="box" pos="0 -0.0282 0" size="0.018 0.0004 0.018" rgba="0.12 0.38 0.18 1"/>
+      <geom name="face_pz" class="visual" type="box" pos="0 0 0.0282" size="0.018 0.018 0.0004" rgba="0.22 0.45 0.90 1"/>
+      <geom name="face_nz" class="visual" type="box" pos="0 0 -0.0282" size="0.018 0.018 0.0004" rgba="0.92 0.78 0.18 1"/>
+      <geom name="cube_col" class="collision" type="box" size="0.028 0.028 0.028"
+            mass="0.060" rgba="0.25 0.65 0.95 0.45"/>
+      <site name="cube_center" group="4" type="sphere" size="0.004"
+            rgba="0.95 0.25 0.25 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

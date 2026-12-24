@@ -1,0 +1,67 @@
+{
+  "task": "XHandRight-BlindSpinZ-50Hz",
+  "checkpoint": "logs/rsl_rl/xhand_blind_spin/2026-12-23_19-36-51_EXP001_BlindSpinZ_v3/model_999.pt",
+  "onnx_file": "blind_spin_v3.onnx",
+  "onnx_sha256": "9c002af91667c63c828493e4da60c3b3de7f6c3ea49b625e4f3a7140fa949a4e",
+  "numpy_weights_file": "blind_spin_v3_weights.npz",
+  "numpy_weights_sha256": "b657c82fc2a2b7b9f45a3e5da2736a995c66e941532db01836e4aabe43f3fff4",
+  "obs_dim": 36,
+  "hidden_dim": 256,
+  "action_dim": 12,
+  "obs_norm_eps": 0.01,
+  "deploy_contract": {
+    "control_hz": 50.0,
+    "action_scale": 0.75,
+    "ema_alpha": 0.3,
+    "warmup_time_s": 0.4,
+    "soft_limit_factor": 0.95,
+    "joint_order": [
+      "right_hand_thumb_bend_joint",
+      "right_hand_thumb_rota_joint1",
+      "right_hand_thumb_rota_joint2",
+      "right_hand_index_bend_joint",
+      "right_hand_index_joint1",
+      "right_hand_index_joint2",
+      "right_hand_mid_joint1",
+      "right_hand_mid_joint2",
+      "right_hand_ring_joint1",
+      "right_hand_ring_joint2",
+      "right_hand_pinky_joint1",
+      "right_hand_pinky_joint2"
+    ],
+    "cup2_default_pos": {
+      "right_hand_thumb_bend_joint": 1.25,
+      "right_hand_thumb_rota_joint1": 0.35,
+      "right_hand_thumb_rota_joint2": 0.35,
+      "right_hand_index_bend_joint": 0.05,
+      "right_hand_index_joint1": 0.62,
+      "right_hand_index_joint2": 0.75,
+      "right_hand_mid_joint1": 0.58,
+      "right_hand_mid_joint2": 0.72,
+      "right_hand_ring_joint1": 0.62,
+      "right_hand_ring_joint2": 0.75,
+      "right_hand_pinky_joint1": 0.7,
+      "right_hand_pinky_joint2": 0.8
+    },
+    "upper_overrides": {
+      "right_hand_index_bend_joint": 0.2
+    },
+    "hardware_profile": {
+      "mode": 3,
+      "kp": 130,
+      "ki": 0,
+      "kd": 120,
+      "effort_limit_ma": 500
+    }
+  },
+  "parity": {
+    "steps": 500,
+    "max_abs_diff_pytorch_vs_onnx": 1.1920928955078125e-06,
+    "max_abs_diff_pytorch_vs_numpy": 4.917383193969727e-07,
+    "max_abs_diff_onnx_vs_numpy": 1.430511474609375e-06,
+    "onnx_p50_ms": 0.06153294816613197,
+    "onnx_p95_ms": 0.06873344536870718,
+    "numpy_p50_ms": 0.0858190469443798,
+    "numpy_p95_ms": 0.09420547867193818
+  }
+}

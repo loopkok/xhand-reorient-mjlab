@@ -1,0 +1,239 @@
+{
+  "source_meta": {
+    "timestamp": "2026-12-22T16:07:28",
+    "port": "/dev/ttyUSB0",
+    "baud": 3000000,
+    "hand_id": 0,
+    "hand_type": "R",
+    "serial_number": "012R320220260204030",
+    "palm_firmware": "1.4.3",
+    "sdk_version": "1.4.2",
+    "profile": {
+      "mode": 3,
+      "kp": 130,
+      "ki": 0,
+      "kd": 120,
+      "tor_max_ma": 500
+    },
+    "hz": 50.0,
+    "recorded_ticks": 2409,
+    "planned_ticks": 2409,
+    "aborted": false,
+    "abort_reason": "",
+    "joint_names": [
+      "right_hand_thumb_bend_joint",
+      "right_hand_thumb_rota_joint1",
+      "right_hand_thumb_rota_joint2",
+      "right_hand_index_bend_joint",
+      "right_hand_index_joint1",
+      "right_hand_index_joint2",
+      "right_hand_mid_joint1",
+      "right_hand_mid_joint2",
+      "right_hand_ring_joint1",
+      "right_hand_ring_joint2",
+      "right_hand_pinky_joint1",
+      "right_hand_pinky_joint2"
+    ],
+    "io_ms_mean": 10.266,
+    "io_ms_p95": 10.922,
+    "io_ms_max": 11.292,
+    "overruns_gt_20ms": 0,
+    "comm_err_ticks": 0
+  },
+  "delay_ms": 20.0,
+  "delay_policy_steps_50hz": 1.0,
+  "delay_physics_substeps_100hz": 2,
+  "passive_damping_fixed": 0.005,
+  "overall": {
+    "val_rmse_nominal_mrad": 20.55,
+    "val_rmse_fit_500hz_mrad": 9.64,
+    "val_rmse_fit_100hz_euler_mrad": 10.6,
+    "hw_repeatability_floor_mrad": 3.23,
+    "euler_500hz_parity_gap_mrad": 0.96
+  },
+  "stages": {
+    "step_small_med": {
+      "nominal_mrad": 32.14,
+      "fit_500hz_mrad": 14.28,
+      "fit_100hz_euler_mrad": 16.47
+    },
+    "pass_slow_med": {
+      "nominal_mrad": 18.1,
+      "fit_500hz_mrad": 12.27,
+      "fit_100hz_euler_mrad": 12.19
+    },
+    "dynamic_ms_chirp": {
+      "nominal_mrad": 28.66,
+      "fit_500hz_mrad": 11.44,
+      "fit_100hz_euler_mrad": 13.52
+    },
+    "validation_ms": {
+      "nominal_mrad": 20.55,
+      "fit_500hz_mrad": 10.56,
+      "fit_100hz_euler_mrad": 11.32
+    },
+    "repeat_ms": {
+      "nominal_mrad": 20.2,
+      "fit_500hz_mrad": 10.18,
+      "fit_100hz_euler_mrad": 10.98
+    }
+  },
+  "joints": {
+    "right_hand_thumb_bend_joint": {
+      "kp": 3.5547,
+      "kv": 0.13592,
+      "armature": 0.00187,
+      "damping": 0.005,
+      "frictionloss": 0.04722,
+      "forcerange": 0.6355,
+      "train_rmse_500hz_mrad": 22.04,
+      "val_rmse_nominal_mrad": 28.4,
+      "val_rmse_500hz_mrad": 22.47,
+      "val_rmse_100hz_euler_mrad": 22.6,
+      "hw_repeatability_floor_mrad": 1.84
+    },
+    "right_hand_thumb_rota_joint1": {
+      "kp": 9.3279,
+      "kv": 0.33039,
+      "armature": 0.00582,
+      "damping": 0.005,
+      "frictionloss": 0.05985,
+      "forcerange": 1.3749,
+      "train_rmse_500hz_mrad": 9.43,
+      "val_rmse_nominal_mrad": 23.54,
+      "val_rmse_500hz_mrad": 8.99,
+      "val_rmse_100hz_euler_mrad": 10.78,
+      "hw_repeatability_floor_mrad": 5.12
+    },
+    "right_hand_thumb_rota_joint2": {
+      "kp": 2.3758,
+      "kv": 0.04992,
+      "armature": 0.00256,
+      "damping": 0.005,
+      "frictionloss": 0.01451,
+      "forcerange": 0.5,
+      "train_rmse_500hz_mrad": 7.59,
+      "val_rmse_nominal_mrad": 16.69,
+      "val_rmse_500hz_mrad": 7.53,
+      "val_rmse_100hz_euler_mrad": 7.79,
+      "hw_repeatability_floor_mrad": 3.18
+    },
+    "right_hand_index_bend_joint": {
+      "kp": 2.069,
+      "kv": 0.03915,
+      "armature": 0.00151,
+      "damping": 0.005,
+      "frictionloss": 0.07418,
+      "forcerange": 0.2232,
+      "train_rmse_500hz_mrad": 23.21,
+      "val_rmse_nominal_mrad": 18.83,
+      "val_rmse_500hz_mrad": 13.36,
+      "val_rmse_100hz_euler_mrad": 13.22,
+      "hw_repeatability_floor_mrad": 5.34
+    },
+    "right_hand_index_joint1": {
+      "kp": 8.6531,
+      "kv": 0.31179,
+      "armature": 0.00388,
+      "damping": 0.005,
+      "frictionloss": 0.03501,
+      "forcerange": 1.3685,
+      "train_rmse_500hz_mrad": 11.01,
+      "val_rmse_nominal_mrad": 17.42,
+      "val_rmse_500hz_mrad": 9.22,
+      "val_rmse_100hz_euler_mrad": 9.98,
+      "hw_repeatability_floor_mrad": 1.92
+    },
+    "right_hand_index_joint2": {
+      "kp": 1.7254,
+      "kv": 0.03294,
+      "armature": 0.00196,
+      "damping": 0.005,
+      "frictionloss": 0.01279,
+      "forcerange": 0.4689,
+      "train_rmse_500hz_mrad": 7.97,
+      "val_rmse_nominal_mrad": 18.61,
+      "val_rmse_500hz_mrad": 5.42,
+      "val_rmse_100hz_euler_mrad": 7.03,
+      "hw_repeatability_floor_mrad": 3.12
+    },
+    "right_hand_mid_joint1": {
+      "kp": 9.255,
+      "kv": 0.34691,
+      "armature": 0.00408,
+      "damping": 0.005,
+      "frictionloss": 0.02696,
+      "forcerange": 1.375,
+      "train_rmse_500hz_mrad": 10.51,
+      "val_rmse_nominal_mrad": 18.81,
+      "val_rmse_500hz_mrad": 8.95,
+      "val_rmse_100hz_euler_mrad": 10.32,
+      "hw_repeatability_floor_mrad": 2.59
+    },
+    "right_hand_mid_joint2": {
+      "kp": 1.8217,
+      "kv": 0.0378,
+      "armature": 0.00199,
+      "damping": 0.005,
+      "frictionloss": 0.01147,
+      "forcerange": 0.4997,
+      "train_rmse_500hz_mrad": 7.9,
+      "val_rmse_nominal_mrad": 19.59,
+      "val_rmse_500hz_mrad": 5.83,
+      "val_rmse_100hz_euler_mrad": 7.76,
+      "hw_repeatability_floor_mrad": 2.25
+    },
+    "right_hand_ring_joint1": {
+      "kp": 9.4919,
+      "kv": 0.35638,
+      "armature": 0.004,
+      "damping": 0.005,
+      "frictionloss": 0.04843,
+      "forcerange": 1.375,
+      "train_rmse_500hz_mrad": 10.94,
+      "val_rmse_nominal_mrad": 19.02,
+      "val_rmse_500hz_mrad": 9.72,
+      "val_rmse_100hz_euler_mrad": 10.74,
+      "hw_repeatability_floor_mrad": 2.07
+    },
+    "right_hand_ring_joint2": {
+      "kp": 1.7395,
+      "kv": 0.03266,
+      "armature": 0.00191,
+      "damping": 0.005,
+      "frictionloss": 0.01342,
+      "forcerange": 0.4807,
+      "train_rmse_500hz_mrad": 8.59,
+      "val_rmse_nominal_mrad": 19.7,
+      "val_rmse_500hz_mrad": 7.81,
+      "val_rmse_100hz_euler_mrad": 9.13,
+      "hw_repeatability_floor_mrad": 2.9
+    },
+    "right_hand_pinky_joint1": {
+      "kp": 8.8363,
+      "kv": 0.33761,
+      "armature": 0.00511,
+      "damping": 0.005,
+      "frictionloss": 0.04584,
+      "forcerange": 1.3674,
+      "train_rmse_500hz_mrad": 10.68,
+      "val_rmse_nominal_mrad": 17.89,
+      "val_rmse_500hz_mrad": 8.69,
+      "val_rmse_100hz_euler_mrad": 9.37,
+      "hw_repeatability_floor_mrad": 6.01
+    },
+    "right_hand_pinky_joint2": {
+      "kp": 1.6027,
+      "kv": 0.02757,
+      "armature": 0.00188,
+      "damping": 0.005,
+      "frictionloss": 0.01484,
+      "forcerange": 0.494,
+      "train_rmse_500hz_mrad": 8.17,
+      "val_rmse_nominal_mrad": 24.82,
+      "val_rmse_500hz_mrad": 7.68,
+      "val_rmse_100hz_euler_mrad": 8.5,
+      "hw_repeatability_floor_mrad": 2.46
+    }
+  }
+}

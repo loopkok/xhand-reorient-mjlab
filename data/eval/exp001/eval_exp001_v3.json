@@ -1,0 +1,53 @@
+{
+  "task": "XHandRight-BlindSpinZ-50Hz",
+  "run_name": "EXP001_BlindSpinZ_v3",
+  "checkpoint_remote": "logs/rsl_rl/xhand_blind_spin/2026-12-23_19-36-51_EXP001_BlindSpinZ_v3/model_999.pt",
+  "train_summary": {
+    "iterations": 1000,
+    "num_envs": 4096,
+    "num_steps_per_env": 48,
+    "total_steps": 196608000,
+    "wall_time_min": 45.1,
+    "final_mean_reward": 621.17,
+    "final_angvel_z_reward": 31.70,
+    "final_spin_revolutions": 4.42,
+    "final_spin_angvel_z_rad_s": 1.415,
+    "final_action_std": 0.14,
+    "final_torque_sat_ratio": 0.0176,
+    "nan_guard_triggers": 0
+  },
+  "gpu_nominal": {
+    "mode": "gpu_nominal",
+    "num_envs": 64,
+    "horizon_steps": 1000,
+    "survival_rate": 0.90625,
+    "mean_survival_steps": 915.0,
+    "mean_spin_angvel_z_rad_s": 1.8754604526283218,
+    "mean_revolutions": 5.441854476928711,
+    "max_revolutions": 6.259256362915039,
+    "mean_torque_sat_ratio": 0.007936730407876893,
+    "mean_action_jerk_rms_rad": 0.017083359573349985
+  },
+  "gpu_with_dr": {
+    "mode": "gpu_with_dr",
+    "num_envs": 64,
+    "horizon_steps": 1000,
+    "survival_rate": 0.78125,
+    "mean_survival_steps": 802.515625,
+    "mean_spin_angvel_z_rad_s": 1.6803962369877845,
+    "mean_revolutions": 4.249882221221924,
+    "max_revolutions": 6.35235595703125,
+    "mean_torque_sat_ratio": 0.013378334026783704,
+    "mean_action_jerk_rms_rad": 0.015742529611026713
+  },
+  "cpu_sim2sim": {
+    "mode": "cpu_500hz_implicitfast_sim2sim",
+    "delay_steps_50hz": 1,
+    "survived_steps": 1000,
+    "dropped": false,
+    "mean_spin_angvel_z_rad_s": 1.9638337805149477,
+    "total_revolutions": 6.251077071595964,
+    "video_path": "data/eval/exp001/sim2sim_500hz.mp4",
+    "grid_path": "data/eval/exp001/sim2sim_500hz_grid.png"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "mode": "AIR_TEST",
+  "timestamp": "20261223_211553",
+  "backend": "numpy(blind_spin_v3_weights.npz)",
+  "hand_sn": "012R320220260204030",
+  "palm_fw": "1.4.3",
+  "sdk_version": "1.4.2",
+  "gains": {
+    "mode": 3,
+    "kp": 130,
+    "ki": 0,
+    "kd": 120,
+    "tor_max_ma": 500
+  },
+  "recorded_ticks": 500,
+  "planned_ticks": 500,
+  "aborted": false,
+  "abort_reason": "",
+  "loop_dt_mean_ms": 20.02670163927247,
+  "loop_dt_p95_ms": 21.393445003195662,
+  "loop_dt_max_ms": 34.21100400737487,
+  "overruns_gt_22ms": 15,
+  "io_ms_mean": 10.26076397584984,
+  "io_ms_p95": 10.982175455137622,
+  "infer_ms_mean": 0.40508946496993303,
+  "infer_ms_p95": 1.1802173452451818,
+  "max_cmd_step_delta_rad": 0.24945201678991336,
+  "step_clamp_count": 0,
+  "max_abs_current_ma": 692.0,
+  "current_sat_ratio_gt90pct": 0.003833333333333333,
+  "max_temp_raw": 10267,
+  "total_comm_or_hw_errors": 0
+}

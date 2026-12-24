@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-22T15:44:22",
+  "port": "/dev/ttyUSB0",
+  "baud": 3000000,
+  "hand_id": 0,
+  "hand_type": "R",
+  "serial_number": "012R320220260204030",
+  "palm_firmware": "1.4.3",
+  "sdk_version": "1.4.2",
+  "profile": {
+    "mode": 3,
+    "kp": 80,
+    "ki": 0,
+    "kd": 0,
+    "tor_max_ma": 400
+  },
+  "hz": 50.0,
+  "recorded_ticks": 2409,
+  "planned_ticks": 2409,
+  "aborted": false,
+  "abort_reason": "",
+  "joint_names": [
+    "right_hand_thumb_bend_joint",
+    "right_hand_thumb_rota_joint1",
+    "right_hand_thumb_rota_joint2",
+    "right_hand_index_bend_joint",
+    "right_hand_index_joint1",
+    "right_hand_index_joint2",
+    "right_hand_mid_joint1",
+    "right_hand_mid_joint2",
+    "right_hand_ring_joint1",
+    "right_hand_ring_joint2",
+    "right_hand_pinky_joint1",
+    "right_hand_pinky_joint2"
+  ],
+  "io_ms_mean": 10.278,
+  "io_ms_p95": 10.89,
+  "io_ms_max": 11.259,
+  "overruns_gt_20ms": 0,
+  "comm_err_ticks": 0
+}

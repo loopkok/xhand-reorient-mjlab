@@ -1,0 +1,52 @@
+[
+  {
+    "name": "step_small_med",
+    "kind": "step",
+    "idx0": 0,
+    "idx1": 510,
+    "t0": 0.0,
+    "t1": 10.2,
+    "train": true,
+    "note": "Small (\u00b135% span) + medium (\u00b180% span) steps"
+  },
+  {
+    "name": "pass_slow_med",
+    "kind": "pass",
+    "idx0": 510,
+    "idx1": 1205,
+    "t0": 10.2,
+    "t1": 24.1,
+    "train": true,
+    "note": "Slow + medium C2 S-curve friction passes"
+  },
+  {
+    "name": "dynamic_ms_chirp",
+    "kind": "dynamic",
+    "idx0": 1205,
+    "idx1": 1833,
+    "t0": 24.1,
+    "t1": 36.66,
+    "train": true,
+    "note": "0.35-2.25Hz multi-sine + 0.5-3.2Hz up-chirp"
+  },
+  {
+    "name": "validation_ms",
+    "kind": "validation",
+    "idx0": 1833,
+    "idx1": 2121,
+    "t0": 36.66,
+    "t1": 42.42,
+    "train": false,
+    "note": "Held-out disjoint multi-sine (0.45-2.65Hz)"
+  },
+  {
+    "name": "repeat_ms",
+    "kind": "repeat",
+    "idx0": 2121,
+    "idx1": 2409,
+    "t0": 42.42,
+    "t1": 48.18,
+    "train": false,
+    "note": "Bit-identical repeat of validation_ms for repeatability floor"
+  }
+]
